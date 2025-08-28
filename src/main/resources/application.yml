@@ -1,0 +1,15 @@
+spring:
+    application:
+        name: kafka-flink-integration
+    kafka:
+      bootstrap-servers: localhost:9092
+      consumer:
+        group-id: flink-group
+        auto-offset-reset: earliest
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        properties:
+          spring.json.trusted.packages: '*'
+      producer:
+        value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
